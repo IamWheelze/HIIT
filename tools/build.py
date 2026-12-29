@@ -4,11 +4,13 @@ from html import escape
 from pathlib import Path
 
 sys.dont_write_bytecode = True
+import legal
 from stories import STORIES
 
 ROOT = Path(__file__).resolve().parent.parent
 FB = 'https://www.facebook.com/people/HIIT-Health-Improvement-Initiative/100062874060212/'
 NAV = [('focus', 'Our focus'), ('work', 'What we do'), ('stories', 'Stories'), ('photos', 'Photos'), ('about', 'About')]
+LEGAL = legal.pages(FB)
 
 
 def photos(s):
@@ -25,6 +27,7 @@ def page(path, title, desc, body, current=''):
     up = '../' * path.count('/')
     here = lambda k: ' aria-current="page"' if k == current else ''
     nav = ''.join(f'<a href="{up}{k}.html"{here(k)}>{t}</a>' for k, t in NAV)
+    law = ''.join(f'<a href="{up}{f}">{t}</a>' for f, t, *_ in LEGAL)
     full = title if path == 'index.html' else f'{title} | HIIT'
     (ROOT / path).write_text(f'''<!DOCTYPE html>
 <html lang="en">
@@ -52,7 +55,7 @@ def page(path, title, desc, body, current=''):
 </main>
 <footer>
   <img src="{up}assets/brand/hiit-logo.png" alt="Health Improvement Initiative (HIIT): Promoting health through practical steps" loading="lazy">
-  <nav aria-label="Footer">{nav}<a href="{up}contact.html">Get involved</a><a href="{FB}">Facebook</a></nav>
+  <nav aria-label="Footer">{nav}<a href="{up}contact.html">Get involved</a><a href="{FB}">Facebook</a>{law}</nav>
   <p>The information on this site is for general awareness and does not replace advice from your doctor. Photos of events are HIIT’s own. Other images are from Unsplash.</p>
 </footer>
 <script src="{up}js/main.js"></script>
@@ -217,4 +220,8 @@ page('contact.html', 'Get involved', 'Volunteer with HIIT, invite us to speak, o
 <div><dt>Donate equipment</dt><dd>Blood pressure machines, stethoscopes, sewing machines and trade tools are all useful. Tell us what you have and its condition.</dd></div>
 <div><dt>Partner with us</dt><dd>We have worked with health groups such as Doctors Health Initiative. Tell us about your organisation and your idea.</dd></div></dl>
 <p class="acts"><a class="btn" href="{FB}">Message us on Facebook</a></p></section>''', 'contact')
+for f, title, desc, intro, body in LEGAL:
+    page(f, title, desc, head(title, intro) + body)
+if legal.missing:
+    print('Impressum and privacy pages NOT built. Fill in tools/legal.py:', ', '.join(legal.missing))
 print(len(list(ROOT.glob('*.html'))) + len(list((ROOT / 'stories').glob('*.html'))), 'pages')
