@@ -1,8 +1,10 @@
 # Health Improvement Initiative (HIIT) website
 
-Home page for HIIT. Plain HTML, CSS and a little JavaScript: open `index.html` in a browser, or host the folder anywhere.
+Plain HTML, CSS and a little JavaScript, published with GitHub Pages.
 
-- `index.html`: all text and stories
+The `.html` files are generated. Do not edit them by hand: change `tools/stories.py` (events) or `tools/build.py` (all other text), then run `python3 tools/build.py`.
+
+- `tools/`: page text and the build script
 - `css/style.css`: colours, type and layout
 - `assets/photos/<date-event>/`: HIIT's photos, from its Facebook page
 - `assets/stock/`: three free images from Unsplash (Unsplash License)
